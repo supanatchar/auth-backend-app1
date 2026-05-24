@@ -1,5 +1,6 @@
 import express from 'express';
 import authRoutes from './routes/auth.routes.js'
+import errorHandler from './middlewares/errorHandler.js';
 
 const app = express();
 const PORT = 3000;
@@ -12,6 +13,9 @@ app.get('/', (req, res) => {
 
 app.use('/auth', authRoutes);
 
+app.use(errorHandler)
+
 app.listen(PORT, () => {
     console.log(`Server is running at http://localhost:${PORT}`);
 })
+

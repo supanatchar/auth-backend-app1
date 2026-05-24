@@ -1,4 +1,5 @@
 @BASE_URL=http://localhost:3000
+@accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc3OTU5MjYwNiwiZXhwIjoxNzc5NTk2MjA2fQ.68m_HVW1oovo3qw2ObrlbQufs0Ed1Y1H8X2H8M1lj9Q
 
 ### Welcome GET/
 GET {{BASE_URL}}
@@ -8,7 +9,7 @@ POST {{BASE_URL}}/auth/register
 Content-Type: application/json
 
 {
-    "email": "johsnydceps@gmail.com",
+    "email": "johsnydcep1s@gmail.com",
     "password": "123456"
 }
 
@@ -17,6 +18,10 @@ POST   {{BASE_URL}}/auth/login
 Content-Type: application/json
 
 {
-    "email": "johsnydceps@gmail.com",
+    "email": "johny@gmail.com",
     "password": "123456"
 }
+
+### Me GET /auth/me
+GET {{BASE_URL}}/auth/me
+Authorization: Bearer {{accessToken}}

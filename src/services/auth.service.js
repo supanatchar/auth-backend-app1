@@ -27,3 +27,10 @@ export async function verifyUser(email, password) {
 
     return isMatch ? user : null;
 }
+
+export async function getMe(id) {
+    const user = await prisma.user.findUnique( {
+        where: { id }
+    })
+    return user;
+}

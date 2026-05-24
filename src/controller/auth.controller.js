@@ -1,4 +1,4 @@
-import { createUser, verifyUser } from "../services/auth.service.js";
+import { createUser, verifyUser, getMe } from "../services/auth.service.js";
 import { generateToken } from "../utils/jwt.js";
 
 export async function register(req, res) {
@@ -19,4 +19,14 @@ export async function login(req, res) {
     const accessToken = generateToken(user.id)
 
     res.json({ accessToken });
+}
+
+export async function  me(req, res) {
+    const userId = req.userId;
+    const user = await getMe(userId); 
+    res.json({
+        id: user.id,
+        email: user.email,
+        role: user.role,
+    })
 }

@@ -1,0 +1,22 @@
+@BASE_URL=http://localhost:3000
+
+### Welcome GET/
+GET {{BASE_URL}}
+
+### Register POST /auth/register
+POST {{BASE_URL}}/auth/register
+Content-Type: application/json
+
+{
+    "email": "johsnydceps@gmail.com",
+    "password": "123456"
+}
+
+### Login POST /auth/login
+POST   {{BASE_URL}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "johsnydceps@gmail.com",
+    "password": "123456"
+}
